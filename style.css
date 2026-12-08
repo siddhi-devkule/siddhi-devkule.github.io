@@ -173,3 +173,66 @@ main {
   .name { font-size: 3.5rem; }
   .sub-info { top: 50px; font-size: 1.1rem; }
 }
+
+/* ===== CUSTOM ORB CURSOR ===== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body, a, button {
+        cursor: none;
+    }
+
+    /* Central glowing orb */
+    .cursor-orb {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 9px;
+        height: 9px;
+        background: #fff;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99999;
+        box-shadow: 0 0 12px rgba(255,255,255,0.8);
+        transform: translate(-50%, -50%);
+    }
+
+    /* Outer glass bubble */
+    .cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.18);
+        border: 1px solid rgba(255,255,255,0.65);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        pointer-events: none;
+        z-index: 99998;
+        transform: translate(-50%, -50%);
+        transition: width 0.25s ease, height 0.25s ease;
+    }
+
+    /* Expand on hover */
+    .cursor-ring.hover {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+/* Disable custom cursor on touch devices */
+@media (hover: none), (pointer: coarse) {
+    .cursor-orb,
+    .cursor-ring {
+        display: none;
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .cursor-ring {
+        transition: none;
+    }
+}
