@@ -1,4 +1,3 @@
-
 /* ===== RESET AND BASE STYLES ===== */
 
 * {
@@ -80,8 +79,6 @@ main {
     flex-direction: column;
 }
 
-/* ===== ORIGINAL HERO SECTION ===== */
-
 .hero-text {
     margin-top: 130px;
     display: flex;
@@ -111,7 +108,7 @@ main {
     top: 70px;
 }
 
-/* ===== ORIGINAL WORK LINK ===== */
+/* ===== HIGHLIGHTED CLICKABLE WORK LINK ===== */
 
 .portfolio-link {
     font-family: 'Homemade Apple', cursive;
@@ -125,6 +122,8 @@ main {
     z-index: 1;
     transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
+
+/* Animated red highlighter */
 
 .portfolio-link::before {
     content: "";
@@ -171,160 +170,9 @@ main {
     transform: translateY(2px) scale(0.97);
 }
 
-/* ==================================================
-   VIDEO GALLERY ADDITION
-   ================================================== */
-
-.home-layout {
-    flex-grow: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    align-items: start;
-    gap: 70px;
-}
-
-.home-intro {
-    min-width: 0;
-}
-
-/* Keep original hero positioning */
-
-.home-intro .hero-text {
-    margin-top: 130px;
-}
-
-.home-intro .sub-info {
-    top: 70px;
-}
-
-/* Gallery container */
-
-.video-gallery {
-    width: 100%;
-    margin-top: 65px;
-    position: relative;
-}
-
-.gallery-heading {
-    font-family: 'Homemade Apple', cursive;
-    font-size: 13px;
-    color: #536044;
-    margin-bottom: 18px;
-    transform: rotate(-3deg);
-}
-
-/* Sliding window */
-
-.video-window {
-    height: 570px;
-    overflow: hidden;
-    position: relative;
-    border-radius: 4px;
-}
-
-/* Vertical video track */
-
-.video-track {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    animation: slide-gallery 18s linear infinite;
-}
-
-.video-window:hover .video-track {
-    animation-play-state: paused;
-}
-
-/* Individual projects */
-
-.video-project {
-    flex-shrink: 0;
-}
-
-.video-card {
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    border: 3px solid #536044;
-    border-radius: 5px;
-    overflow: hidden;
-    background: #d9e0b5;
-}
-
-.video-card video {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-}
-
-.video-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 15px;
-    margin-top: 10px;
-    font-weight: 700;
-}
-
-.video-description {
-    font-size: 11px;
-    margin-top: 4px;
-    opacity: 0.7;
-}
-
-.gallery-caption {
-    font-family: 'Homemade Apple', cursive;
-    font-size: 11px;
-    color: #536044;
-    margin-top: 18px;
-    transform: rotate(-2deg);
-}
-
-/* Gallery animation */
-
-@keyframes slide-gallery {
-    0% {
-        transform: translateY(0);
-    }
-
-    100% {
-        transform: translateY(-50%);
-    }
-}
-
 /* ===== RESPONSIVE DESIGN ===== */
 
-@media (max-width: 900px) {
-
-    body {
-        padding: 35px;
-    }
-
-    header {
-        padding: 0 35px;
-        margin: -35px -35px 0 -35px;
-    }
-
-    .home-layout {
-        grid-template-columns: minmax(0, 1fr) 260px;
-        gap: 35px;
-    }
-
-    .greeting {
-        font-size: 3.5rem;
-    }
-
-    .name {
-        font-size: 4.3rem;
-    }
-
-    .video-window {
-        height: 500px;
-    }
-}
-
-/* ===== MOBILE ===== */
-
 @media (max-width: 768px) {
-
     body {
         padding: 25px;
     }
@@ -357,13 +205,7 @@ main {
         height: 20px;
     }
 
-    .home-layout {
-        display: flex;
-        flex-direction: column;
-        gap: 35px;
-    }
-
-    .home-intro .hero-text {
+    .hero-text {
         margin-top: 60px;
     }
 
@@ -377,7 +219,7 @@ main {
         margin-top: 10px;
     }
 
-    .home-intro .sub-info {
+    .sub-info {
         align-self: flex-start;
         text-align: left;
         top: 40px;
@@ -386,16 +228,6 @@ main {
 
     .portfolio-link {
         font-size: 1.5rem;
-    }
-
-    .video-gallery {
-        width: min(100%, 280px);
-        align-self: center;
-        margin-top: 35px;
-    }
-
-    .video-window {
-        height: 480px;
     }
 }
 
@@ -467,7 +299,6 @@ main {
 /* ===== TOUCH DEVICE SUPPORT ===== */
 
 @media (hover: none), (pointer: coarse) {
-
     .cursor-orb,
     .cursor-ring,
     .cursor-lens {
@@ -478,17 +309,12 @@ main {
 /* ===== REDUCED MOTION ===== */
 
 @media (prefers-reduced-motion: reduce) {
-
     .portfolio-link,
     .cursor-ring {
         transition: none;
     }
 
     .portfolio-link::before {
-        animation: none;
-    }
-
-    .video-track {
         animation: none;
     }
 }
