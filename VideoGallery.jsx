@@ -17,18 +17,6 @@ const projects = [
     category: "Creative Editing",
     video: "/videos/video2.mp4",
   },
-  {
-    id: 3,
-    title: "Project Three",
-    category: "Brand Content",
-    video: "/videos/video3.mp4",
-  },
-  {
-    id: 4,
-    title: "Project Four",
-    category: "Social Media",
-    video: "/videos/video4.mp4",
-  },
 ];
 
 export default function VideoGallery() {
