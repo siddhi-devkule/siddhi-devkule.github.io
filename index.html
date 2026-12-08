@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siddhi Devkule</title>
+    <title>Siddhi Devkule | Video Editor</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Homemade+Apple&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +15,7 @@
 
     <header>
         <div class="header-brand">
-            <img src="avatar.png" alt="Avatar" class="pixel-avatar">
+            <img src="avatar.png" alt="Siddhi's avatar" class="pixel-avatar">
             <span class="header-year">2026 ©</span>
         </div>
 
@@ -23,57 +23,102 @@
             <a href="index.html" class="nav-link">Home</a>
 
             <a href="https://www.linkedin.com/in/siddhidevkule"
-               class="nav-link" target="_blank"
-               rel="noopener noreferrer">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
-            </a>
+               class="nav-link"
+               target="_blank"
+               rel="noopener noreferrer">LinkedIn</a>
 
             <a href="https://mail.google.com/mail/?view=cm&fs=1&to=devkulesidwork@gmail.com"
-               class="nav-link" target="_blank"
-               rel="noopener noreferrer">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l12-9.725v15.438h-24v-15.438l12 9.725z"/>
-                </svg>
-            </a>
+               class="nav-link"
+               target="_blank"
+               rel="noopener noreferrer">Email</a>
         </nav>
     </header>
 
-    <main class="home-layout">
+    <main class="page-layout">
 
         <section class="intro">
-            <div class="hero-text">
-                <div class="greeting">Hello,</div>
-                <div class="greeting">I’m</div>
-                <h1 class="name">Siddhi Devkule.</h1>
-            </div>
 
-            <div class="sub-info">
+            <div class="intro-copy">
+                <p class="hello">hi, Siddhi here :)</p>
+
                 <p>
-                    &amp; this is my
-                    <a href="portfolio.html" class="portfolio-link">work</a>
+                    I'm a video editor who loves turning raw footage
+                    into engaging stories. I work with creators,
+                    founders and brands to create content that
+                    captures attention and keeps people watching.
+                </p>
+
+                <p>
+                    From short-form videos and founder-led content
+                    to creative edits, I enjoy experimenting with
+                    pacing, sound design and visual storytelling.
+                </p>
+
+                <p>
+                    For work or collaborations, feel free to reach
+                    out at
+                    <a class="highlight email"
+                       href="mailto:devkulesidwork@gmail.com">email</a>
+                    or connect with me on
+                    <a class="highlight linkedin"
+                       href="https://www.linkedin.com/in/siddhidevkule"
+                       target="_blank"
+                       rel="noopener noreferrer">LinkedIn</a>.
                 </p>
             </div>
+
+            <div class="about-photo">
+                <img src="avatar.png" alt="Siddhi">
+                <span>that's me :)</span>
+            </div>
+
+            <p class="availability">open to collaborations & projects</p>
+
         </section>
 
-        <section class="home-videos" aria-label="Video previews">
 
-            <a href="portfolio.html" class="home-video-card"
-               aria-label="View my first video edit">
-                <video autoplay muted loop playsinline preload="metadata">
-                    <source src="public/videos/video1.mp4" type="video/mp4">
-                </video>
-                <span class="video-caption">Watch my work ↗</span>
-            </a>
+        <section class="work-gallery">
 
-            <a href="portfolio.html" class="home-video-card"
-               aria-label="View my second video edit">
-                <video autoplay muted loop playsinline preload="metadata">
-                    <source src="public/videos/video2.mp4" type="video/mp4">
-                </video>
-                <span class="video-caption">Watch my work ↗</span>
-            </a>
+            <div class="gallery-note">
+                <span>here's some of my<br>best work :)</span>
+                <svg viewBox="0 0 120 45" aria-hidden="true">
+                    <path d="M3 5 C35 48, 75 40, 105 17 M92 9 L106 17 L94 27"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <article class="project">
+                <div class="video-frame">
+                    <video controls playsinline preload="metadata">
+                        <source src="public/videos/video1.mp4" type="video/mp4">
+                        Your browser does not support this video.
+                    </video>
+                </div>
+
+                <div class="project-info">
+                    <h2>Project 01</h2>
+                    <p>Short-form video edit</p>
+                </div>
+            </article>
+
+
+            <article class="project">
+                <div class="video-frame">
+                    <video controls playsinline preload="metadata">
+                        <source src="public/videos/video2.mp4" type="video/mp4">
+                        Your browser does not support this video.
+                    </video>
+                </div>
+
+                <div class="project-info">
+                    <h2>Project 02</h2>
+                    <p>Short-form video edit</p>
+                </div>
+            </article>
 
         </section>
 
