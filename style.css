@@ -1,4 +1,3 @@
-
 /* --- RESET AND BASE STYLES --- */
 * {
   margin: 0;
@@ -7,14 +6,14 @@
 }
 
 body {
-  background-color: #e2e8c0;
-  color: #000000;
+  background-color: #e2e8c0; 
+  color: #000000;            
   font-family: 'Playfair Display', serif;
   padding: 50px 80px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: hidden; 
 }
 
 /* --- HEADER AND NAV BAR --- */
@@ -22,10 +21,10 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #d9e0b5;
-  padding: 0 80px;
+  background-color: #d9e0b5; 
+  padding: 0 80px; 
   height: 100px;
-  margin-top: -50px;
+  margin-top: -50px; 
   margin-left: -80px;
   margin-right: -80px;
   border-bottom: 1px solid rgba(0,0,0,0.03);
@@ -40,9 +39,9 @@ header {
 .pixel-avatar {
   width: 120px !important;
   height: auto !important;
-  mix-blend-mode: multiply;
+  mix-blend-mode: multiply; 
   transform: translate(-30px);
-  image-rendering: pixelated;
+  image-rendering: pixelated; 
   cursor: pointer;
 }
 
@@ -53,17 +52,14 @@ header {
   color: #000000;
 }
 
-nav {
-  display: flex;
-  gap: 80px;
-}
+nav { display: flex; gap: 80px; }
 
 .nav-link {
   font-size: 1.2rem;
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  color: #000000;
+  color:#000000;
 }
 
 .nav-link:hover {
@@ -79,23 +75,23 @@ main {
 }
 
 .hero-text {
-  margin-top: 130px;
+  margin-top: 130px; 
   display: flex;
   flex-direction: column;
 }
 
 .greeting {
-  font-size: 4.3rem;
-  line-height: 1.1;
+  font-size: 4.3rem; 
+  line-height: 1.1; 
   font-weight: 400;
 }
 
 .name {
-  font-size: 5.5rem;
+  font-size: 5.5rem; 
   font-weight: 800;
   line-height: 0.6;
   letter-spacing: -2px;
-  margin-top: 20px;
+  margin-top: 20px; 
 }
 
 .sub-info {
@@ -103,8 +99,8 @@ main {
   text-align: right;
   font-size: 1.5rem;
   line-height: 1.4;
-  position: relative;
-  top: 70px;
+  position: relative; 
+  top: 70px; 
 }
 
 /* --- FAST ANIMATED PERMANENT HIGHLIGHT --- */
@@ -137,30 +133,26 @@ main {
   left: -2%;
   width: 104%;
   height: 15px;
-  background-color: rgba(209, 67, 67, 0.25);
+  background-color: rgba(209, 67, 67, 0.25); 
   z-index: 1;
   transform-origin: left;
-  animation: drawHighlight 1s ease-out forwards,
-             frequentPulse 1.5s infinite ease-in-out 1s;
+  /* Drawing effect starts first, then frequent pulse begins */
+  animation: drawHighlight 1s ease-out forwards, frequentPulse 1.5s infinite ease-in-out 1s;
 }
 
 @keyframes drawHighlight {
-  0% {
-    transform: scaleX(0) rotate(-1deg);
-  }
-  100% {
-    transform: scaleX(1) rotate(-1deg);
-  }
+  0% { transform: scaleX(0) rotate(-1deg); }
+  100% { transform: scaleX(1) rotate(-1deg); }
 }
 
 @keyframes frequentPulse {
-  0%, 100% {
-    transform: scaleX(1) rotate(-1deg);
-    opacity: 0.5;
+  0%, 100% { 
+      transform: scaleX(1) rotate(-1deg); 
+      opacity: 0.5; 
   }
-  50% {
-    transform: scaleX(1.08) rotate(-2deg);
-    opacity: 0.9;
+  50% { 
+      transform: scaleX(1.08) rotate(-2deg); 
+      opacity: 0.9; 
   }
 }
 
@@ -174,106 +166,73 @@ main {
 
 /* --- RESPONSIVE DESIGN --- */
 @media (max-width: 768px) {
-  body {
-    padding: 30px;
-  }
-
-  header {
-    padding: 0 30px;
-    margin-left: -30px;
-    margin-right: -30px;
-  }
-
-  .hero-text {
-    margin-top: 60px;
-  }
-
-  .greeting {
-    font-size: 2.9rem;
-  }
-
-  .name {
-    font-size: 3.5rem;
-  }
-
-  .sub-info {
-    top: 50px;
-    font-size: 1.1rem;
-  }
+  body { padding: 30px; }
+  header { padding: 0 30px; margin-left: -30px; margin-right: -30px; }
+  .hero-text { margin-top: 60px; }
+  .greeting { font-size: 2.9rem; }
+  .name { font-size: 3.5rem; }
+  .sub-info { top: 50px; font-size: 1.1rem; }
 }
 
-/* ===== CUSTOM MAGNIFYING GLASS CURSOR ===== */
+/* ===== CUSTOM ORB CURSOR ===== */
 
 @media (hover: hover) and (pointer: fine) {
 
-  body, a, button {
-    cursor: none;
-  }
+    body, a, button {
+        cursor: none;
+    }
 
-  /* Small olive centre */
-  .cursor-orb {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 7px;
-    height: 7px;
-    background: #536044;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99999;
-    box-shadow: 0 0 8px rgba(83, 96, 68, 0.5);
-    transform: translate(-50%, -50%);
-  }
+    /* Central glowing orb */
+    .cursor-orb {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 9px;
+        height: 9px;
+        background: #fff;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99999;
+        box-shadow: 0 0 12px rgba(255,255,255,0.8);
+        transform: translate(-50%, -50%);
+    }
 
-  /* Magnifying glass border */
-  .cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    background: transparent;
-    border: 2px solid #536044;
-    box-shadow: 0 2px 12px rgba(83, 96, 68, 0.2);
-    pointer-events: none;
-    z-index: 99998;
-    transform: translate(-50%, -50%);
-  }
+    /* Outer glass bubble */
+    .cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.18);
+        border: 1px solid rgba(255,255,255,0.65);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        pointer-events: none;
+        z-index: 99998;
+        transform: translate(-50%, -50%);
+        transition: width 0.25s ease, height 0.25s ease;
+    }
 
-  /* Actual magnifying lens */
-  .cursor-lens {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 99997;
-    clip-path: circle(32px at -100px -100px);
-    overflow: hidden;
-  }
-
-  .cursor-lens-content {
-    position: absolute;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    transform-origin: top left;
-  }
+    /* Expand on hover */
+    .cursor-ring.hover {
+        width: 65px;
+        height: 65px;
+    }
 }
 
-/* --- DISABLE ON TOUCH DEVICES --- */
+/* Disable custom cursor on touch devices */
 @media (hover: none), (pointer: coarse) {
-  .cursor-orb,
-  .cursor-ring,
-  .cursor-lens {
-    display: none;
-  }
+    .cursor-orb,
+    .cursor-ring {
+        display: none;
+    }
 }
 
-/* --- REDUCED MOTION --- */
+/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .cursor-ring {
-    transition: none;
-  }
+    .cursor-ring {
+        transition: none;
+    }
 }
