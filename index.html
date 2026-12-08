@@ -107,19 +107,17 @@
         }
 
         .portfolio-link {
-            text-decoration: none;
-            color: #000;
-        }
-
-        .cool-stuff {
             font-family: 'Homemade Apple', cursive;
             font-size: 1.5rem;
-            margin-top: 15px;
+            text-decoration: none;
+            color: #000;
             position: relative;
             display: inline-block;
+            margin-top: 15px;
+            z-index: 1;
         }
 
-        .cool-stuff::after {
+        .portfolio-link::after {
             content: "";
             position: absolute;
             bottom: 5px;
@@ -223,11 +221,7 @@
         </div>
 
         <div class="sub-info">
-            <p>& this is my work :)</p>
-
-            <a href="portfolio.html" class="portfolio-link">
-                <span class="cool-stuff">cool stuff</span>
-            </a>
+            <a href="portfolio.html" class="portfolio-link">work</a>
         </div>
     </main>
 
