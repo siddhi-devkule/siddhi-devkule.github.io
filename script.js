@@ -1,5 +1,5 @@
 
-/* ===== MAGNIFYING GLASS CURSOR ===== */
+/* ===== CUSTOM MAGNIFYING GLASS CURSOR ===== */
 
 const orb = document.querySelector(".cursor-orb");
 const ring = document.querySelector(".cursor-ring");
@@ -17,9 +17,10 @@ if (orb && ring && lens && lensContent && isDesktop) {
 
     let mouseX = -100;
     let mouseY = -100;
-
     let ringX = -100;
     let ringY = -100;
+
+    let mouseInside = false;
 
     // Create a visual copy of the page
     const clone = document.body.cloneNode(true);
@@ -29,31 +30,75 @@ if (orb && ring && lens && lensContent && isDesktop) {
         ".cursor-orb, .cursor-ring, .cursor-lens, script"
     ).forEach(element => element.remove());
 
-    // Match the original page dimensions and layout
+    // Copy important body styles
+    const bodyStyles = window.getComputedStyle(document.body);
+
+    [
+        "backgroundColor",
+        "color",
+        "fontFamily",
+        "fontSize",
+        "fontWeight",
+        "lineHeight",
+        "paddingTop",
+        "paddingRight",
+        "paddingBottom",
+        "paddingLeft",
+        "display",
+        "flexDirection",
+        "minHeight"
+    ].forEach(property => {
+        clone.style[property] = bodyStyles[property];
+    });
+
+    // Position the cloned page
     clone.style.position = "absolute";
     clone.style.top = "0";
     clone.style.left = "0";
     clone.style.width = document.documentElement.clientWidth + "px";
     clone.style.margin = "0";
-    clone.style.zIndex = "-1";
     clone.style.pointerEvents = "none";
+    clone.style.zIndex = "0";
 
     lensContent.appendChild(clone);
 
-    // Update cursor position
-    document.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
+    // Update clone dimensions
+    function updateCloneSize() {
+        clone.style.width =
+            document.documentElement.clientWidth + "px";
+
+        clone.style.minHeight =
+            document.documentElement.scrollHeight + "px";
+    }
+
+    updateCloneSize();
+
+    // Track mouse movement
+    document.addEventListener("mousemove", (event) => {
+
+        mouseInside = true;
+
+        mouseX = event.clientX;
+        mouseY = event.clientY;
 
         orb.style.left = mouseX + "px";
         orb.style.top = mouseY + "px";
 
-        // Reveal the circular magnifying area
         lens.style.clipPath =
             `circle(${radius}px at ${mouseX}px ${mouseY}px)`;
     });
 
-    // Smoothly animate the outer ring
+    // Hide cursor when mouse leaves the window
+    document.addEventListener("mouseleave", () => {
+        mouseInside = false;
+        lens.style.clipPath = "circle(0px at -100px -100px)";
+    });
+
+    document.addEventListener("mouseenter", () => {
+        mouseInside = true;
+    });
+
+    // Animate the cursor
     function animateCursor() {
 
         ringX += (mouseX - ringX) * 0.18;
@@ -62,39 +107,44 @@ if (orb && ring && lens && lensContent && isDesktop) {
         ring.style.left = ringX + "px";
         ring.style.top = ringY + "px";
 
-        // Keep magnified content aligned with the cursor
+        // Position magnified content beneath the lens
+        const translateX = mouseX * (1 - zoom);
+
+        const translateY =
+            mouseY * (1 - zoom) - window.scrollY * zoom;
+
         lensContent.style.transform =
-            `translate(${mouseX * (1 - zoom)}px, ${mouseY * (1 - zoom)}px) scale(${zoom})`;
+            `translate(${translateX}px, ${translateY}px) scale(${zoom})`;
 
         requestAnimationFrame(animateCursor);
     }
 
     animateCursor();
 
-    // Keep the cloned page aligned when scrolling
-    window.addEventListener("scroll", () => {
-        clone.style.top = window.scrollY + "px";
-    });
+    // Update page dimensions on resize
+    window.addEventListener("resize", updateCloneSize);
 
-    // Update dimensions when resizing
-    window.addEventListener("resize", () => {
-        clone.style.width =
-            document.documentElement.clientWidth + "px";
-    });
+    // Refresh dimensions when page content changes
+    window.addEventListener("load", updateCloneSize);
 
-    // Expand the ring over interactive elements
-    document.addEventListener("mouseover", (e) => {
-        if (e.target.closest("a, button")) {
+    // Enlarge ring over clickable elements
+    document.addEventListener("mouseover", (event) => {
+
+        if (event.target.closest("a, button")) {
             ring.classList.add("hover");
         }
+
     });
 
-    document.addEventListener("mouseout", (e) => {
+    document.addEventListener("mouseout", (event) => {
+
         if (
-            e.target.closest("a, button") &&
-            !e.relatedTarget?.closest("a, button")
+            event.target.closest("a, button") &&
+            !event.relatedTarget?.closest("a, button")
         ) {
             ring.classList.remove("hover");
         }
+
     });
+
 }
