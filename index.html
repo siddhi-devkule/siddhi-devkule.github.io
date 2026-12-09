@@ -168,31 +168,33 @@
         <!-- ===== ADDED: three silent looping videos (start) ===== -->
         <div class="video-strip">
             <a class="video-card" href="portfolio.html#video-2">
-                <div class="video-thumb"><video src="public/videos/2-2.mp4" data-start="0" data-end="6" autoplay muted loop playsinline preload="metadata"></video></div>
+                <div class="video-thumb"><video src="public/videos/2-2.mp4" data-start="0" data-end="30" data-offset="0" autoplay muted loop playsinline preload="metadata"></video></div>
                 <div class="video-title">Project One</div>
             </a>
             <a class="video-card" href="portfolio.html#video-3">
-                <div class="video-thumb"><video src="public/videos/video3.mp4" data-start="0" data-end="6" autoplay muted loop playsinline preload="metadata"></video></div>
+                <div class="video-thumb"><video src="public/videos/video3.mp4" data-start="0" data-end="30" data-offset="0" autoplay muted loop playsinline preload="metadata"></video></div>
                 <div class="video-title">Project Two</div>
             </a>
             <a class="video-card" href="portfolio.html#video-1">
-                <div class="video-thumb"><video src="public/videos/1-2.mp4" data-start="0" data-end="6" autoplay muted loop playsinline preload="metadata"></video></div>
+                <div class="video-thumb"><video src="public/videos/1-2.mp4" data-start="0" data-end="30" data-offset="10" autoplay muted loop playsinline preload="metadata"></video></div>
                 <div class="video-title">Project Three</div>
             </a>
         </div>
 
             <script>
-                // Loops only the part of each video between data-start and data-end (seconds)
+                // Loops each video between data-start and data-end (seconds)
                 (function () {
                     var vids = document.querySelectorAll(".video-thumb video");
                     vids.forEach(function (v) {
                         var start = parseFloat(v.dataset.start) || 0;
-                        v.addEventListener("loadedmetadata", function () { v.currentTime = start; });
+                        var offset = parseFloat(v.dataset.offset) || 0;
+                        // data-offset makes a video start later in its loop so two videos are not in step
+                        v.addEventListener("loadedmetadata", function () { v.currentTime = start + offset; });
                     });
                     function check() {
                         vids.forEach(function (v) {
                             var start = parseFloat(v.dataset.start) || 0;
-                            var end = parseFloat(v.dataset.end) || 6;
+                            var end = parseFloat(v.dataset.end) || 30;
                             if (!v.paused && v.currentTime >= end) { v.currentTime = start; }
                         });
                         requestAnimationFrame(check);
