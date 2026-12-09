@@ -36,7 +36,8 @@
         h1 { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -2px; margin: 80px 0 10px; }
         .intro { font-family: 'Homemade Apple', cursive; font-size: 1.3rem; margin-bottom: 60px; }
 
-        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+        /* Smaller videos: each card is capped at 240px wide */
+        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 240px)); justify-content: start; gap: 40px; }
         .piece { scroll-margin-top: 130px; }
         .piece video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #d9e0b5; border-radius: 6px; display: block; }
         .piece h2 { font-size: 1.2rem; font-weight: 400; margin-top: 12px; }
@@ -50,7 +51,7 @@
             .nav-link { font-size: 1rem; }
             .nav-link svg { width: 20px; height: 20px; }
             h1 { margin-top: 50px; }
-            .grid { grid-template-columns: 1fr; gap: 50px; }
+            .grid { grid-template-columns: minmax(0, 280px); gap: 50px; }
         }
     </style>
 </head>
@@ -78,15 +79,15 @@
 
         <section class="grid">
             <article class="piece" id="video-2">
-                <video src="public/videos/2-2.mp4" controls playsinline preload="metadata"></video>
+                <video src="public/videos/2-2.mp4#t=0.001" controls playsinline preload="metadata"></video>
                 <h2>Project One</h2>
             </article>
             <article class="piece" id="video-3">
-                <video src="public/videos/video3.mp4" controls playsinline preload="metadata"></video>
+                <video src="public/videos/video3.mp4#t=0.001" controls playsinline preload="metadata"></video>
                 <h2>Project Two</h2>
             </article>
             <article class="piece" id="video-1">
-                <video src="public/videos/1-2.mp4" controls playsinline preload="metadata"></video>
+                <video src="public/videos/1-2.mp4#t=0.001" controls playsinline preload="metadata"></video>
                 <h2>Project Three</h2>
             </article>
         </section>
