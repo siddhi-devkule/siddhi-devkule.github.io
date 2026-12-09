@@ -49,14 +49,15 @@
             margin-top: 20px; 
         }
 
+        /* "& this is my work" sits above the videos (desktop) */
         .sub-info { 
-            align-self: flex-end; 
-            text-align: right; 
+            position: absolute;
+            top: 30px;
+            left: calc(100% - 520px);
+            white-space: nowrap;
+            text-align: left; 
             font-size: 1.5rem; 
             line-height: 1.4; 
-            position: relative; 
-            top: 150px; 
-            right: 60px; 
         }
 
         .portfolio-link { text-decoration: none; color: #000; }
@@ -76,7 +77,7 @@
         main { position: relative; }
         .video-strip {
             position: absolute;
-            top: 30px;
+            top: 100px;
             right: 0;
             display: flex;
             gap: 16px;
@@ -122,11 +123,13 @@
             }
 
             .sub-info { 
+                position: relative;
+                left: auto;
                 align-self: flex-start; 
                 text-align: left; 
                 top: 40px; 
-                right: 0; 
                 font-size: 1.1rem; 
+                white-space: normal;
             }
 
             /* video strip on phones (start) */
