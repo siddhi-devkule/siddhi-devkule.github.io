@@ -1,334 +1,47 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me | Siddhi Devkule</title>
+<main>
 
-    <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
+    <section class="about-heading">
+        <h1>About me.</h1>
+        <p class="handwritten">a little about me :)</p>
+    </section>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <section class="about-content">
 
-        body {
-            background-color: #e2e8c0;
-            color: #000;
-            font-family: 'Playfair Display', serif;
-            padding: 50px 80px 100px;
-            min-height: 100vh;
-        }
+        <div class="about-text">
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #d9e0b5;
-            padding: 0 80px;
-            height: 100px;
-            margin: -50px -80px 0 -80px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+            <p><strong>Hi, I'm Siddhi.</strong></p>
 
-        .header-brand {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+            <p>
+                A Pharmacy graduate with a creative streak and an appreciation for all things art, fashion, design and visual storytelling.
+            </p>
 
-        .pixel-avatar {
-            width: 120px;
-            height: auto;
-            mix-blend-mode: multiply;
-            image-rendering: pixelated;
-            transform: translate(-30px);
-            cursor: pointer;
-        }
+            <p>
+                I enjoy making things, finding inspiration in unexpected places and turning ideas into something tangible. Video editing is one of the ways I bring that creativity to life.
+            </p>
 
-        .header-year {
-            font-size: 1.3rem;
-            transform: translateX(-40px);
-        }
+            <p>
+                Outside of work, you'll probably find me reading, painting, making playlists or getting very interested in something completely random.
+            </p>
 
-        nav {
-            display: flex;
-            gap: 60px;
-            align-items: center;
-        }
+            <p>
+                A little bit of everything, always.
+            </p>
 
-        .nav-link {
-            text-decoration: none;
-            color: #000;
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-link:hover {
-            opacity: 0.5;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .about-heading {
-            margin-top: 90px;
-            margin-bottom: 50px;
-        }
-
-        h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 800;
-            letter-spacing: -3px;
-        }
-
-        .handwritten {
-            font-family: 'Homemade Apple', cursive;
-            font-size: 1.4rem;
-            margin-top: 10px;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 100px;
-            align-items: start;
-        }
-
-        .about-text {
-            font-size: 1.25rem;
-            line-height: 2;
-        }
-
-        .about-text p {
-            margin-bottom: 25px;
-        }
-
-        .about-image {
-            width: 100%;
-            max-width: 350px;
-            aspect-ratio: 4 / 5;
-            background-color: #d9e0b5;
-            border: 1px solid rgba(0,0,0,0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .image-placeholder {
-            font-family: 'Homemade Apple', cursive;
-            font-size: 1.2rem;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .interests {
-            margin-top: 100px;
-            border-top: 1px solid #000;
-            padding-top: 35px;
-        }
-
-        .interests h2 {
-            font-size: 2.5rem;
-            margin-bottom: 35px;
-        }
-
-        .interest-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .interest-item {
-            border: 1px solid #000;
-            border-radius: 30px;
-            padding: 12px 25px;
-            font-size: 1.1rem;
-        }
-
-        footer {
-            margin-top: 100px;
-            padding-top: 25px;
-            border-top: 1px solid #000;
-            display: flex;
-            justify-content: space-between;
-            font-size: 1rem;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 25px 25px 60px;
-            }
-
-            header {
-                padding: 0 20px;
-                margin: -25px -25px 0 -25px;
-                height: 80px;
-            }
-
-            .pixel-avatar {
-                width: 70px;
-                transform: translate(0);
-            }
-
-            .header-year {
-                display: none;
-            }
-
-            nav {
-                gap: 15px;
-            }
-
-            .nav-link {
-                font-size: 1rem;
-            }
-
-            .nav-link svg {
-                width: 20px;
-                height: 20px;
-            }
-
-            .about-heading {
-                margin-top: 55px;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .about-image {
-                max-width: 100%;
-            }
-
-            .interests {
-                margin-top: 65px;
-            }
-
-            footer {
-                flex-direction: column;
-                gap: 10px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <div class="header-brand">
-            <img src="avatar.png"
-                 alt="Avatar"
-                 class="pixel-avatar"
-                 onclick="window.location.href='index.html'">
-
-            <span class="header-year">2026 ©</span>
         </div>
 
-        <nav>
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="portfolio.html" class="nav-link">Work</a>
-            <a href="about.html" class="nav-link">About me</a>
-
-            <a href="https://www.linkedin.com/in/siddhidevkule"
-               class="nav-link"
-               target="_blank">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
-            </a>
-
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=devkulesidwork@gmail.com"
-               class="nav-link"
-               target="_blank">
-                <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l12-9.725v15.438h-24v-15.438l12 9.725z"/>
-                </svg>
-            </a>
-        </nav>
-    </header>
-
-    <main>
-
-        <section class="about-heading">
-            <h1>About me.</h1>
-            <p class="handwritten">a little about me :)</p>
-        </section>
-
-        <section class="about-content">
-
-            <div class="about-text">
-
-                <p>
-                    Hi, I'm Siddhi.
-                </p>
-
-                <p>
-                    A Pharmacy graduate with a creative streak and an appreciation for all things art, fashion, design and visual storytelling.
-                </p>
-
-                <p>
-                    I enjoy making things, finding inspiration in unexpected places and turning ideas into something tangible. Video editing is one of the ways I bring that creativity to life.
-                </p>
-
-                <p>
-                    Outside of work, you'll probably find me reading, painting, making playlists or getting very interested in something completely random.
-                </p>
-
-                <p>
-                    A little bit of everything, always.
-                </p>
-
+        <div class="about-image">
+            <!-- Replace this placeholder with your photograph -->
+            <div class="image-placeholder">
+                a picture of me goes here :)
             </div>
+        </div>
 
-            <div class="about-image">
-                <!-- Replace this placeholder with your photograph -->
-                <div class="image-placeholder">
-                    a picture of me goes here :)
-                </div>
-            </div>
+    </section>
 
-        </section>
+    <footer>
+        <span>Made with curiosity.</span>
+        <span>Siddhi Devkule © 2026</span>
+    </footer>
 
-        <section class="interests">
-
-            <h2>Things I love.</h2>
-
-            <div class="interest-list">
-                <span class="interest-item">Art</span>
-                <span class="interest-item">Fashion</span>
-                <span class="interest-item">Film</span>
-                <span class="interest-item">Video Editing</span>
-                <span class="interest-item">Photography</span>
-                <span class="interest-item">Design</span>
-                <span class="interest-item">Books</span>
-                <span class="interest-item">Music</span>
-            </div>
-
-        </section>
-
-        <footer>
-            <span>Made with curiosity.</span>
-            <span>Siddhi Devkule © 2026</span>
-        </footer>
-
-    </main>
-
-</body>
-</html>
-
+</main>
