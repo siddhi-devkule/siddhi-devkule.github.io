@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work | Siddhi Devkule</title>
+    <title>About me | Siddhi Devkule</title>
     <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -36,11 +36,11 @@
         h1 { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -2px; margin: 80px 0 10px; }
         .intro { font-family: 'Homemade Apple', cursive; font-size: 1.3rem; margin-bottom: 60px; }
 
-        /* Smaller videos: each card is capped at 240px wide */
-        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 240px)); justify-content: start; gap: 40px; }
-        .piece { scroll-margin-top: 130px; }
-        .piece video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #d9e0b5; border-radius: 6px; display: block; }
-        .piece h2 { font-size: 1.2rem; font-weight: 400; margin-top: 12px; }
+        .about-text { max-width: 640px; }
+        .about-text p { font-size: 1.4rem; line-height: 1.6; margin-bottom: 24px; }
+        .about-text .contact { margin-top: 40px; font-size: 1.2rem; }
+        .about-text .contact a { color: #000; }
+        .about-text .contact a:hover { text-decoration: none; }
 
         @media (max-width: 768px) {
             body { padding: 25px 25px 60px; }
@@ -51,7 +51,8 @@
             .nav-link { font-size: 1rem; }
             .nav-link svg { width: 20px; height: 20px; }
             h1 { margin-top: 50px; }
-            .grid { grid-template-columns: minmax(0, 280px); gap: 50px; }
+            .intro { margin-bottom: 40px; }
+            .about-text p { font-size: 1.1rem; }
         }
     </style>
 </head>
@@ -64,6 +65,7 @@
         </div>
         <nav>
             <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About me</a>
             <a href="https://www.linkedin.com/in/siddhidevkule" class="nav-link" target="_blank">
                 <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             </a>
@@ -74,22 +76,14 @@
     </header>
 
     <main>
-        <h1>Work.</h1>
-        <p class="intro">press play, sound on :)</p>
+        <h1>About.</h1>
+        <p class="intro">a little about me :)</p>
 
-        <section class="grid">
-            <article class="piece" id="video-2">
-                <video src="public/videos/2-2.mp4#t=0.001" controls playsinline preload="metadata"></video>
-                <h2>Project One</h2>
-            </article>
-            <article class="piece" id="video-3">
-                <video src="public/videos/video3.mp4#t=0.001" controls playsinline preload="metadata"></video>
-                <h2>Project Two</h2>
-            </article>
-            <article class="piece" id="video-1">
-                <video src="public/videos/1-2.mp4#t=0.001" controls playsinline preload="metadata"></video>
-                <h2>Project Three (different caption style)</h2>
-            </article>
+        <section class="about-text">
+            <p>Hi, I’m Siddhi. I [what you do, e.g. make videos and content] for [who you work with, e.g. brands and creators].</p>
+            <p>[One or two lines about your style or what you love making.]</p>
+            <p>[One line about your background, or what you’re working on right now.]</p>
+            <p class="contact">Want to work together? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=devkulesidwork@gmail.com" target="_blank">Email me</a> or find me on <a href="https://www.linkedin.com/in/siddhidevkule" target="_blank">LinkedIn</a>.</p>
         </section>
     </main>
 
