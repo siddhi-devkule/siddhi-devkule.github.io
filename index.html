@@ -167,19 +167,39 @@
 
         <!-- ===== ADDED: three silent looping videos (start) ===== -->
         <div class="video-strip">
-            <a class="video-card" href="portfolio.html#video-1">
-                <div class="video-thumb"><video src="public/videos/1-2.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+            <a class="video-card" href="portfolio.html#video-2">
+                <div class="video-thumb"><video src="public/videos/2-2.mp4" data-start="0" data-end="6" autoplay muted loop playsinline preload="metadata"></video></div>
                 <div class="video-title">Project One</div>
             </a>
-            <a class="video-card" href="portfolio.html#video-2">
-                <div class="video-thumb"><video src="public/videos/2-2.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+            <a class="video-card" href="portfolio.html#video-3">
+                <div class="video-thumb"><video src="public/videos/video3.mp4" data-start="0" data-end="6" autoplay muted loop playsinline preload="metadata"></video></div>
                 <div class="video-title">Project Two</div>
             </a>
-            <a class="video-card" href="portfolio.html#video-3">
-                <div class="video-thumb"><video src="public/videos/video3.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+            <a class="video-card" href="portfolio.html#video-1">
+                <div class="video-thumb"><video src="public/videos/1-2.mp4" data-start="0" data-end="6" autoplay muted loop playsinline preload="metadata"></video></div>
                 <div class="video-title">Project Three</div>
             </a>
         </div>
+
+            <script>
+                // Loops only the part of each video between data-start and data-end (seconds)
+                (function () {
+                    var vids = document.querySelectorAll(".video-thumb video");
+                    vids.forEach(function (v) {
+                        var start = parseFloat(v.dataset.start) || 0;
+                        v.addEventListener("loadedmetadata", function () { v.currentTime = start; });
+                    });
+                    function check() {
+                        vids.forEach(function (v) {
+                            var start = parseFloat(v.dataset.start) || 0;
+                            var end = parseFloat(v.dataset.end) || 6;
+                            if (!v.paused && v.currentTime >= end) { v.currentTime = start; }
+                        });
+                        requestAnimationFrame(check);
+                    }
+                    check();
+                })();
+            </script>
         <!-- ===== ADDED: three silent looping videos (end) ===== -->
     </main>
 <div class="cursor-orb"></div>
