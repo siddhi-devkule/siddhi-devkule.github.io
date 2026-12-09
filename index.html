@@ -71,7 +71,7 @@
             background-color: rgba(209, 67, 67, 0.2); z-index: -1;
         }
 
-        /* ===== ADDED: video strip on the right (start) ===== */
+        /* ===== video strip on the right (start) ===== */
         main { position: relative; }
         .video-strip {
             position: absolute;
@@ -94,7 +94,26 @@
         .video-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
         .video-title { font-size: 0.95rem; margin-top: 8px; }
         .video-card:hover .video-title { text-decoration: underline; }
-        /* ===== ADDED: video strip on the right (end) ===== */
+
+        /* Caption style for the 2nd video */
+        .video-card--alt .video-title {
+            font-family: 'Homemade Apple', cursive;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            position: relative;
+            display: inline-block;
+            transform: rotate(-3deg);
+        }
+        .video-card--alt .video-title::after {
+            content: "";
+            position: absolute;
+            bottom: 2px; left: 0;
+            width: 100%; height: 8px;
+            background-color: rgba(209, 67, 67, 0.2);
+            z-index: -1;
+        }
+        .video-card--alt:hover .video-title { text-decoration: none; }
+        /* ===== video strip on the right (end) ===== */
 
         @media (max-width: 768px) {
             body { padding: 25px; }
@@ -126,11 +145,11 @@
                 font-size: 1.1rem; 
             }
 
-            /* ===== ADDED: video strip on phones (start) ===== */
+            /* video strip on phones (start) */
             .video-strip { position: static; margin-top: 60px; gap: 10px; }
             .video-card { width: calc((100% - 20px) / 3); }
             .video-card:nth-child(2), .video-card:nth-child(3) { margin-top: 0; }
-            /* ===== ADDED: video strip on phones (end) ===== */
+            /* video strip on phones (end) */
         }
     </style>
 </head>
@@ -165,44 +184,75 @@
             </a>
         </div>
 
-        <!-- ===== ADDED: three silent looping videos (start) ===== -->
+        <!-- three silent looping videos, synced (start) -->
         <div class="video-strip">
             <a class="video-card" href="portfolio.html#video-2">
-                <div class="video-thumb"><video src="public/videos/2-2.mp4" data-start="0" data-end="30" data-offset="0" autoplay muted loop playsinline preload="metadata"></video></div>
+                <div class="video-thumb"><video src="public/videos/2-2.mp4" data-start="0" data-end="30" autoplay muted loop playsinline preload="auto"></video></div>
                 <div class="video-title">Project One</div>
             </a>
-            <a class="video-card" href="portfolio.html#video-3">
-                <div class="video-thumb"><video src="public/videos/video3.mp4" data-start="0" data-end="30" data-offset="0" autoplay muted loop playsinline preload="metadata"></video></div>
+            <a class="video-card video-card--alt" href="portfolio.html#video-3">
+                <div class="video-thumb"><video src="public/videos/video3.mp4" data-start="0" data-end="30" autoplay muted loop playsinline preload="auto"></video></div>
                 <div class="video-title">Project Two</div>
             </a>
             <a class="video-card" href="portfolio.html#video-1">
-                <div class="video-thumb"><video src="public/videos/1-2.mp4" data-start="0" data-end="30" data-offset="10" autoplay muted loop playsinline preload="metadata"></video></div>
+                <div class="video-thumb"><video src="public/videos/1-2.mp4" data-start="0" data-end="30" autoplay muted loop playsinline preload="auto"></video></div>
                 <div class="video-title">Project Three</div>
             </a>
         </div>
 
-            <script>
-                // Loops each video between data-start and data-end (seconds)
-                (function () {
-                    var vids = document.querySelectorAll(".video-thumb video");
+        <script>
+            // Keeps all videos in lockstep: start together, loop together
+            (function () {
+                var vids = Array.prototype.slice.call(document.querySelectorAll(".video-thumb video"));
+                var master = vids[0];
+                var START = 0;
+
+                function loopEnd() {
+                    // shortest of the data-end values and the real video durations
+                    var end = Infinity;
                     vids.forEach(function (v) {
-                        var start = parseFloat(v.dataset.start) || 0;
-                        var offset = parseFloat(v.dataset.offset) || 0;
-                        // data-offset makes a video start later in its loop so two videos are not in step
-                        v.addEventListener("loadedmetadata", function () { v.currentTime = start + offset; });
+                        var e = parseFloat(v.dataset.end) || 30;
+                        if (v.duration && isFinite(v.duration)) e = Math.min(e, v.duration);
+                        end = Math.min(end, e);
                     });
-                    function check() {
+                    return end;
+                }
+
+                function startAll() {
+                    vids.forEach(function (v) { v.pause(); v.currentTime = START; });
+                    vids.forEach(function (v) { v.play().catch(function () {}); });
+                    tick();
+                }
+
+                function tick() {
+                    var end = loopEnd();
+                    if (master.currentTime >= end - 0.05) {
+                        vids.forEach(function (v) { v.currentTime = START; });
+                    } else {
+                        // correct any drift against the master
                         vids.forEach(function (v) {
-                            var start = parseFloat(v.dataset.start) || 0;
-                            var end = parseFloat(v.dataset.end) || 30;
-                            if (!v.paused && v.currentTime >= end) { v.currentTime = start; }
+                            if (v !== master && Math.abs(v.currentTime - master.currentTime) > 0.15) {
+                                v.currentTime = master.currentTime;
+                            }
                         });
-                        requestAnimationFrame(check);
                     }
-                    check();
-                })();
-            </script>
-        <!-- ===== ADDED: three silent looping videos (end) ===== -->
+                    requestAnimationFrame(tick);
+                }
+
+                // wait until every video can play, then start together
+                var ready = 0, started = false;
+                function onReady() {
+                    ready++;
+                    if (ready === vids.length && !started) { started = true; startAll(); }
+                }
+                vids.forEach(function (v) {
+                    v.removeAttribute("loop"); // looping is handled by the script
+                    if (v.readyState >= 3) onReady();
+                    else v.addEventListener("canplay", onReady, { once: true });
+                });
+            })();
+        </script>
+        <!-- three silent looping videos, synced (end) -->
     </main>
 <div class="cursor-orb"></div>
 <div class="cursor-ring"></div>
