@@ -1,274 +1,96 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selected Work | Siddhi Devkule</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Homemade+Apple&display=swap" rel="stylesheet">
-
+    <title>Work | Siddhi Devkule</title>
+    <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background: #e2e8c0;
+            background-color: #e2e8c0;
             color: #000;
             font-family: 'Playfair Display', serif;
-            padding: 50px 80px;
+            padding: 50px 80px 100px;
             min-height: 100vh;
         }
-
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #d9e0b5;
+            background-color: #d9e0b5;
             padding: 0 80px;
             height: 100px;
-            margin: -50px -80px 70px;
+            margin: -50px -80px 0 -80px;
             position: sticky;
             top: 0;
             z-index: 100;
         }
+        .header-brand { display: flex; align-items: center; gap: 15px; }
+        .pixel-avatar { width: 120px; height: auto; mix-blend-mode: multiply; image-rendering: pixelated; transform: translate(-30px); cursor: pointer; }
+        .header-year { font-size: 1.3rem; transform: translateX(-40px); }
+        nav { display: flex; gap: 60px; align-items: center; }
+        .nav-link { text-decoration: none; color: #000; font-size: 1.2rem; display: flex; align-items: center; }
 
-        .header-brand {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+        h1 { font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -2px; margin: 80px 0 10px; }
+        .intro { font-family: 'Homemade Apple', cursive; font-size: 1.3rem; margin-bottom: 60px; }
 
-        .pixel-avatar {
-            width: 120px;
-            mix-blend-mode: multiply;
-            transform: translateX(-30px);
-            image-rendering: pixelated;
-            cursor: pointer;
-        }
-
-        .header-year {
-            font-size: 1.3rem;
-            transform: translateX(-40px);
-        }
-
-        nav {
-            display: flex;
-            gap: 50px;
-        }
-
-        .nav-link {
-            font-size: 1.1rem;
-            text-decoration: none;
-            color: #000;
-        }
-
-        .gallery-heading {
-            margin-bottom: 40px;
-        }
-
-        .status-label {
-            font-family: 'Homemade Apple', cursive;
-            color: #d14343;
-            font-size: 1.2rem;
-            margin-bottom: 12px;
-        }
-
-        .gallery-heading h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 400;
-            margin-bottom: 10px;
-        }
-
-        .gallery-heading p {
-            font-size: 1.1rem;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 30px;
-        }
-
-        .video-card {
-            min-width: 0;
-        }
-
-        .video-wrapper {
-            display: block;
-            width: 100%;
-            aspect-ratio: 9 / 16;
-            overflow: hidden;
-            background: #d9e0b5;
-            border-radius: 6px;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .video-wrapper video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .play-label {
-            position: absolute;
-            bottom: 18px;
-            right: 18px;
-            background: rgba(255,255,255,0.85);
-            padding: 9px 15px;
-            border-radius: 30px;
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            color: #000;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .video-wrapper:hover .play-label {
-            opacity: 1;
-        }
-
-        .project-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 15px;
-            gap: 10px;
-        }
-
-        .project-info h2 {
-            font-size: 1.1rem;
-            font-weight: 400;
-        }
-
-        .project-info span {
-            font-size: 0.85rem;
-            opacity: 0.65;
-        }
+        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+        .piece { scroll-margin-top: 130px; }
+        .piece video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #d9e0b5; border-radius: 6px; display: block; }
+        .piece h2 { font-size: 1.2rem; font-weight: 400; margin-top: 12px; }
 
         @media (max-width: 768px) {
-            body {
-                padding: 30px;
-            }
-
-            header {
-                padding: 0 30px;
-                margin: -30px -30px 50px;
-                height: 85px;
-            }
-
-            .pixel-avatar {
-                width: 80px;
-                transform: translateX(-10px);
-            }
-
-            .header-year {
-                font-size: 1rem;
-                transform: translateX(-15px);
-            }
-
-            nav {
-                gap: 20px;
-            }
-
-            .video-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 12px;
-            }
-
-            .project-info {
-                display: block;
-            }
-
-            .project-info span {
-                display: block;
-                margin-top: 5px;
-            }
+            body { padding: 25px 25px 60px; }
+            header { padding: 0 20px; margin: -25px -25px 0 -25px; height: 80px; }
+            .pixel-avatar { width: 70px; transform: translate(0); }
+            .header-year { display: none; }
+            nav { gap: 15px; }
+            .nav-link { font-size: 1rem; }
+            .nav-link svg { width: 20px; height: 20px; }
+            h1 { margin-top: 50px; }
+            .grid { grid-template-columns: 1fr; gap: 50px; }
         }
     </style>
 </head>
-
 <body>
 
-<header>
-    <div class="header-brand">
-        <img src="avatar.png" alt="Avatar"
-             class="pixel-avatar"
-             onclick="window.location.href='index.html'">
-        <span class="header-year">2026 ©</span>
-    </div>
-
-    <nav>
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="https://www.linkedin.com/in/siddhidevkule"
-           class="nav-link" target="_blank"
-           rel="noopener noreferrer">LinkedIn</a>
-    </nav>
-</header>
-
-<main>
-    <section class="gallery-heading">
-        <div class="status-label">A little bit of creativity...</div>
-        <h1>Selected Work.</h1>
-        <p>Some things I've been creating lately.</p>
-    </section>
-
-    <section class="video-grid">
-
-        <article class="video-card">
-            <a href="project-one.html" class="video-wrapper">
-                <video src="public/videos/video1.mp4"
-                       autoplay muted loop playsinline
-                       preload="metadata"></video>
-                <span class="play-label">Watch with sound ↗</span>
+    <header>
+        <div class="header-brand">
+            <img src="avatar.png" alt="Avatar" class="pixel-avatar" onclick="window.location.href='index.html'">
+            <span class="header-year">2026 ©</span>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="https://www.linkedin.com/in/siddhidevkule" class="nav-link" target="_blank">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             </a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=devkulesidwork@gmail.com" class="nav-link" target="_blank">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l12-9.725v15.438h-24v-15.438l12 9.725z"/></svg>
+            </a>
+        </nav>
+    </header>
 
-            <div class="project-info">
+    <main>
+        <h1>Work.</h1>
+        <p class="intro">press play, sound on :)</p>
+
+        <section class="grid">
+            <article class="piece" id="video-1">
+                <video src="public/videos/1-2.mp4" controls playsinline preload="metadata"></video>
                 <h2>Project One</h2>
-                <span>Reels & Short-form</span>
-            </div>
-        </article>
-
-        <article class="video-card">
-            <a href="project-two.html" class="video-wrapper">
-                <video src="public/videos/video2.mp4"
-                       autoplay muted loop playsinline
-                       preload="metadata"></video>
-                <span class="play-label">Watch with sound ↗</span>
-            </a>
-
-            <div class="project-info">
+            </article>
+            <article class="piece" id="video-2">
+                <video src="public/videos/2-2.mp4" controls playsinline preload="metadata"></video>
                 <h2>Project Two</h2>
-                <span>Creative Editing</span>
-            </div>
-        </article>
-
-    </section>
-</main>
-
-<script>
-    const videos = document.querySelectorAll("video");
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            const video = entry.target;
-
-            if (entry.isIntersecting) {
-                video.muted = true;
-                video.play().catch(() => {});
-            } else {
-                video.pause();
-            }
-        });
-    }, { threshold: 0.25 });
-
-    videos.forEach(video => observer.observe(video));
-</script>
+            </article>
+            <article class="piece" id="video-3">
+                <video src="public/videos/video3.mp4" controls playsinline preload="metadata"></video>
+                <h2>Project Three</h2>
+            </article>
+        </section>
+    </main>
 
 </body>
 </html>
